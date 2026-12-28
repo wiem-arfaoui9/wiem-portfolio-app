@@ -7,10 +7,10 @@ import { certifications, engagements } from "@/data/certifications";
 
 export default function Certifications() {
   return (
-    <section id="certifications" className="relative px-6 py-28">
+    <section id="certifications" className="relative px-6 py-20">
       <div className="mx-auto max-w-6xl">
         <SectionHeading
-          eyebrow="05 · Certifications"
+          eyebrow="05 / Certifications"
           title="Certifications et engagements."
           description="Certificats obtenus et clubs étudiants."
         />
@@ -29,7 +29,7 @@ export default function Certifications() {
                     />
                   )}
                 </div>
-                <h3 className="mt-4 font-display text-lg text-ink">{c.title}</h3>
+                <h3 className="mt-4 font-display text-lg font-bold text-ink">{c.title}</h3>
                 <p className="mt-1 text-sm text-ink-muted">{c.issuer}</p>
                 {c.detail && <p className="mt-2 text-xs text-ink-muted">{c.detail}</p>}
                 {c.date && <p className="mt-3 font-mono text-xs text-cyan">{c.date}</p>}
@@ -40,7 +40,7 @@ export default function Certifications() {
                 )}
               </>
             );
-            const cls = "glass group block rounded-2xl p-6";
+            const cls = "glass group block rounded-lg p-6";
             return (
               <motion.div
                 key={c.title}
@@ -56,7 +56,7 @@ export default function Certifications() {
                     rel="noopener noreferrer"
                     data-cursor="pointer"
                     aria-label={`Ouvrir le certificat : ${c.title} (PDF)`}
-                    className={`${cls} h-full transition-colors hover:bg-white/[0.06]`}
+                    className={`${cls} h-full transition-colors hover:border-violet-soft`}
                   >
                     {body}
                   </a>
@@ -70,10 +70,10 @@ export default function Certifications() {
 
         <div className="mt-6 grid gap-4 md:grid-cols-2">
           {engagements.map((e) => (
-            <div key={e.title} className="glass flex gap-4 rounded-2xl p-6">
+            <div key={e.title} className="glass flex gap-4 rounded-lg p-6">
               <Users className="mt-1 shrink-0 text-cyan" size={20} />
               <div>
-                <h3 className="font-display text-base text-ink">{e.title}</h3>
+                <h3 className="font-display text-base font-bold text-ink">{e.title}</h3>
                 <p className="mt-1 text-sm text-ink-muted">{e.detail}</p>
               </div>
             </div>

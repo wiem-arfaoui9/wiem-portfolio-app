@@ -1,124 +1,91 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Command, Terminal } from "lucide-react";
-import Link from "next/link";
-import { navLinks } from "@/data/nav";
-import ThemeToggle from "@/components/ui/ThemeToggle";
-import MagneticButton from "@/components/ui/MagneticButton";
+import { Fragment, useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import { Briefcase, CodeXml, FileDown, House, Layers, Moon, Sun, User } from "lucide-react";
+import { LinkedinIcon } from "@/components/ui/BrandIcons";
+import { useTheme } from "@/components/ThemeProvider";
+import { socials } from "@/data/nav";
 
+const sections = [
+  { id: "hero", label: "Accueil", icon: House },
+  { id: "about", label: "À propos", icon: User },
+  { id: "experience", label: "Stages", icon: Briefcase },
+  { id: "projects", label: "Projets", icon: CodeXml },
+  { id: "skills", label: "Compétences", icon: Layers },
+];
+
+const item =
+  "group relative flex h-10 w-10 items-center justify-center rounded-full text-ink-muted transition-colors hover:text-violet-soft sm:h-13 sm:w-13";
+
+function Tip({ children }: { children: string }) {
+  return (
+    <span className="pointer-events-none absolute -top-11 hidden whitespace-nowrap rounded-md bg-ink px-2.5 py-1 text-xs font-medium text-bg opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 sm:block">
+      {children}
+    </span>
+  );
+}
+
+/** Barre de navigation flottante, en bas de l'écran. */
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
+  const pathname = usePathname();
+  const { theme, toggleTheme } = useTheme();
+  const [visible, setVisible] = useState("hero");
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    if (pathname !== "/") return;
+    const observer = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && setVisible(e.target.id)),
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    document.querySelectorAll("main section[id]").forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [pathname]);
 
-  useEffect(() => {
-    document.body.style.overflow = menuOpen ? "hidden" : "";
-  }, [menuOpen]);
+  const active = pathname === "/" ? visible : "projects";
 
   return (
-    <>
-      <motion.header
-        initial={{ y: -40, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.6 }}
-        className="fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-4"
+    <header className="fixed inset-x-0 bottom-4 z-50 flex justify-center px-2">
+      <nav
+        aria-label="Navigation principale"
+        className="flex items-center rounded-full border border-border-subtle bg-bg-elevated px-1.5 py-1.5 shadow-[0_12px_36px_-10px_rgba(15,23,42,0.35)] sm:px-3 sm:py-2"
       >
-        <nav
-          className={`flex w-full max-w-5xl items-center justify-between rounded-2xl px-4 py-2.5 transition-all duration-300 ${
-            scrolled ? "glass shadow-lg" : "border border-transparent"
-          }`}
-        >
-          <Link href="/" data-cursor="pointer" className="flex items-center gap-2 font-display text-sm font-medium text-ink">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-violet to-cyan text-bg font-semibold">
-              WA
-            </span>
-            <span className="hidden sm:inline">Wiem Arfaoui</span>
-          </Link>
-
-          <div className="hidden items-center gap-1 md:flex">
-            {navLinks.map((link) => (
+        {sections.map((s, i) => {
+          const on = active === s.id;
+          return (
+            <Fragment key={s.id}>
+              {i > 0 && <span className="hidden h-7 w-px bg-border-subtle sm:mx-1 sm:block" />}
               <a
-                key={link.href}
-                href={link.href}
-                data-cursor="pointer"
-                className="rounded-full px-3.5 py-2 text-sm text-ink-muted transition-colors hover:text-ink"
+                href={`/#${s.id}`}
+                aria-label={s.label}
+                aria-current={on ? "true" : undefined}
+                className={`${item} ${on ? "bg-violet/12 text-violet-soft" : ""}`}
               >
-                {link.label}
+                <s.icon size={21} />
+                {on && <span className="absolute bottom-1 h-1 w-1 rounded-full bg-violet-soft sm:bottom-1.5" />}
+                <Tip>{s.label}</Tip>
               </a>
-            ))}
-          </div>
-
-          <div className="flex items-center gap-2">
-            <button
-              data-cursor="pointer"
-              onClick={() => window.dispatchEvent(new KeyboardEvent("keydown", { key: "k", ctrlKey: true }))}
-              className="glass hidden items-center gap-1.5 rounded-full px-3 py-1.5 font-mono text-xs text-ink-muted transition-colors hover:text-ink sm:flex"
-            >
-              <Command size={12} />K
-            </button>
-            <ThemeToggle />
-            <MagneticButton
-              href="#contact"
-              className="hidden bg-ink text-bg hover:opacity-90 md:inline-flex"
-            >
-              <Terminal size={14} />
-              Me contacter
-            </MagneticButton>
-            <button
-              data-cursor="pointer"
-              onClick={() => setMenuOpen(true)}
-              className="glass flex h-9 w-9 items-center justify-center rounded-full text-ink md:hidden"
-              aria-label="Ouvrir le menu"
-            >
-              <Menu size={16} />
-            </button>
-          </div>
-        </nav>
-      </motion.header>
-
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[80] flex flex-col bg-bg/98 backdrop-blur-xl md:hidden"
-          >
-            <div className="flex items-center justify-between px-6 pt-6">
-              <span className="font-display text-sm text-ink">Menu</span>
-              <button
-                onClick={() => setMenuOpen(false)}
-                className="glass flex h-9 w-9 items-center justify-center rounded-full text-ink"
-                aria-label="Fermer le menu"
-              >
-                <X size={16} />
-              </button>
-            </div>
-            <div className="flex flex-1 flex-col items-start justify-center gap-2 px-8">
-              {navLinks.map((link, i) => (
-                <motion.a
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setMenuOpen(false)}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: i * 0.06 }}
-                  className="font-display text-4xl font-medium text-ink"
-                >
-                  {link.label}
-                </motion.a>
-              ))}
-            </div>
-          </motion.div>
+            </Fragment>
+          );
+        })}
+        <span className="mx-0.5 h-7 w-px bg-border-subtle sm:mx-1" />
+        {socials.linkedin && (
+          <a href={socials.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className={item}>
+            <LinkedinIcon size={18} />
+            <Tip>LinkedIn</Tip>
+          </a>
         )}
-      </AnimatePresence>
-    </>
+        {socials.cv && (
+          <a href={socials.cv} download="CV_Wiem_Arfaoui.pdf" aria-label="Télécharger le CV" className={item}>
+            <FileDown size={21} />
+            <Tip>Télécharger le CV</Tip>
+          </a>
+        )}
+        <button onClick={toggleTheme} aria-label="Changer de thème" className={`${item} cursor-pointer`}>
+          {theme === "dark" ? <Sun size={20} /> : <Moon size={20} />}
+          <Tip>{theme === "dark" ? "Mode clair" : "Mode sombre"}</Tip>
+        </button>
+      </nav>
+    </header>
   );
 }

@@ -2,9 +2,9 @@ import { NavLink } from "@/types";
 
 export const navLinks: NavLink[] = [
   { label: "À propos", href: "#about" },
-  { label: "Compétences", href: "#skills" },
+  { label: "Stages", href: "#experience" },
   { label: "Projets", href: "#projects" },
-  { label: "Parcours", href: "#experience" },
+  { label: "Compétences", href: "#skills" },
   { label: "Certifications", href: "#certifications" },
   { label: "GitHub", href: "#github" },
   { label: "Contact", href: "#contact" },

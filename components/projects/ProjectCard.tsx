@@ -1,51 +1,63 @@
-"use client";
-
+import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { getCaptures } from "@/lib/captures";
 import { Project } from "@/types";
 
-export default function ProjectCard({ project, index }: { project: Project; index: number }) {
+/** Aperçu : capture d'écran si `image` est renseignée, sinon l'architecture du projet. */
+function Preview({ project }: { project: Project }) {
+  const [capture] = getCaptures(project);
+  if (capture) {
+    return (
+      <div className="relative aspect-[16/10] border-b border-border-subtle">
+        <Image src={capture.src} alt={capture.title} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover object-top" />
+      </div>
+    );
+  }
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5, delay: index * 0.08 }}
-      className="group h-full"
-    >
-      <Link
-        href={`/projects/${project.slug}`}
-        data-cursor="pointer"
-        className="glass flex h-full flex-col rounded-2xl p-6 transition-transform duration-300 hover:-translate-y-1"
-      >
-        <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-widest">
-          <span className={project.kind === "Stage" ? "text-cyan" : "text-violet-soft"}>{project.kind}</span>
-          <span className="text-ink-muted">·</span>
-          <span className="text-ink-muted">{project.status.label}</span>
-        </div>
+    <div data-theme="dark" className="arch-preview relative flex aspect-[16/10] flex-col items-center justify-center gap-2">
+      <div className="grid-overlay absolute inset-0" />
+      {project.architecture.map((s) => (
+        <span key={s.label} className="arch-card relative flex w-44 items-center gap-2.5 rounded-lg px-3 py-2 font-mono text-xs text-ink">
+          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-violet-soft" />
+          {s.label}
+        </span>
+      ))}
+    </div>
+  );
+}
 
-        <div className="mt-4 flex items-start justify-between gap-3">
-          <h3 className="font-display text-2xl text-ink">{project.name}</h3>
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border-subtle text-ink transition-colors group-hover:border-violet-soft group-hover:bg-violet-soft/10">
-            <ArrowUpRight size={16} />
+export default function ProjectCard({ project }: { project: Project }) {
+  const shown = project.technologies.slice(0, 5);
+  const rest = project.technologies.length - shown.length;
+
+  return (
+    <Link
+      href={`/projects/${project.slug}`}
+      data-cursor="pointer"
+      className="glass group flex h-full flex-col overflow-hidden rounded-xl transition-colors hover:border-violet-soft"
+    >
+      <Preview project={project} />
+      <div className="flex flex-1 flex-col p-5">
+        <div className="flex items-center justify-between gap-3">
+          <h3 className="font-display text-2xl font-bold text-ink">{project.name}</h3>
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border-subtle text-ink transition-colors group-hover:border-violet group-hover:bg-violet group-hover:text-white">
+            <ArrowRight size={16} aria-hidden />
           </span>
         </div>
-
-        <p className="mt-3 text-sm leading-relaxed text-ink-muted">{project.tagline}</p>
-
-        <p className="mt-5 font-mono text-xs text-ink-muted">
-          {project.architecture.map((s) => s.label).join(" → ")}
+        <p className="mt-1 text-sm font-semibold text-violet-soft">
+          {project.kind === project.status.label.split(" ")[0] ? project.status.label : `${project.kind}, ${project.status.label.toLowerCase()}`}
         </p>
-
-        <div className="mt-auto flex flex-wrap gap-2 pt-6">
-          {project.technologies.slice(0, 5).map((t) => (
-            <span key={t} className="rounded-full border border-border-subtle px-2.5 py-1 font-mono text-[10px] text-ink-muted">
+        <p className="mt-3 leading-relaxed text-ink-muted">{project.tagline}</p>
+        <div className="mt-auto flex flex-wrap gap-2 pt-5">
+          {shown.map((t) => (
+            <span key={t} className="rounded-md border border-border-subtle bg-bg px-2.5 py-1 text-xs font-semibold text-ink-muted">
               {t}
             </span>
           ))}
+          {rest > 0 && <span className="rounded-md border border-border-subtle px-2.5 py-1 text-xs font-semibold text-ink">+{rest}</span>}
         </div>
-      </Link>
-    </motion.div>
+      </div>
+    </Link>
   );
 }

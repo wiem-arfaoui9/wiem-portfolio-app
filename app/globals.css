@@ -1,7 +1,8 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-display: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-grotesk: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, monospace;
 
@@ -21,30 +22,41 @@
   --animate-pulse-slow: pulse-slow 3s ease-in-out infinite;
 }
 
-:root {
-  --bg: #05060a;
-  --bg-elevated: #0a0c14;
-  --surface: rgba(255, 255, 255, 0.045);
-  --border-subtle: rgba(255, 255, 255, 0.09);
-  --ink: #f5f5f8;
-  --ink-muted: #9497ac;
-  --violet: #7c6cf0;
+:root,
+[data-theme="dark"] {
+  --bg: #070a12;
+  --bg-elevated: #0f1420;
+  --surface: #0f1522;
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --ink: #f1f5f9;
+  --ink-muted: #a3adbf;
+  --violet: #6d5cf0;
   --violet-soft: #a89bff;
-  --cyan: #33e0ff;
-  --amber: #ffb020;
+  --cyan: #2fd3ee;
+  --amber: #fbb040;
+  --glow-violet: rgba(109, 92, 240, 0.2);
+  --glow-cyan: rgba(34, 170, 200, 0.18);
+  --glow-pink: rgba(236, 72, 153, 0.07);
+  --grid-line: rgba(255, 255, 255, 0.045);
+  --name-gradient: linear-gradient(100deg, #a89bff, #5aa9ff 50%, #2fd3ee);
 }
 
 [data-theme="light"] {
-  --bg: #f7f7f9;
+  --bg: #f8fafc;
   --bg-elevated: #ffffff;
-  --surface: rgba(10, 10, 20, 0.035);
-  --border-subtle: rgba(10, 10, 20, 0.09);
-  --ink: #101018;
-  --ink-muted: #5c5c6e;
+  --surface: #ffffff;
+  --border-subtle: #e2e8f0;
+  --ink: #0f172a;
+  --ink-muted: #475569;
   --violet: #5b4cd6;
-  --violet-soft: #7c6cf0;
-  --cyan: #0891a8;
-  --amber: #b3720a;
+  --violet-soft: #5b4cd6;
+  --cyan: #0e7f95;
+  --amber: #b45309;
+  --glow-violet: rgba(124, 108, 240, 0.2);
+  --glow-cyan: rgba(51, 200, 240, 0.18);
+  --glow-pink: rgba(244, 114, 182, 0.12);
+  --grid-line: rgba(15, 23, 42, 0.045);
+  --name-gradient: linear-gradient(100deg, #5b4cd6, #2f80ed 50%, #0d94ab);
 }
 
 * {
@@ -61,6 +73,29 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+}
+
+/* Halos de couleur fixes, derrière toute la page */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 12% 28%, var(--glow-violet), transparent 32%),
+    radial-gradient(circle at 92% 62%, var(--glow-cyan), transparent 34%),
+    radial-gradient(circle at 40% 55%, var(--glow-violet), transparent 28%),
+    radial-gradient(circle at 52% 92%, var(--glow-pink), transparent 30%);
+}
+
+:focus-visible {
+  outline: 2px solid var(--violet-soft);
+  outline-offset: 3px;
+}
+
+section[id] {
+  scroll-margin-top: 1rem;
 }
 
 ::selection {
@@ -91,43 +126,37 @@ body {
 .glass {
   background: var(--surface);
   border: 1px solid var(--border-subtle);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
 }
 
 .text-gradient {
-  background: linear-gradient(120deg, var(--ink) 20%, var(--violet-soft) 55%, var(--cyan) 80%);
+  background: var(--name-gradient);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-.aurora-bg {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.aurora-blob {
-  position: absolute;
-  border-radius: 999px;
-  filter: blur(90px);
-  opacity: 0.55;
-  will-change: transform;
-}
-
 .grid-overlay {
   background-image:
-    linear-gradient(to right, var(--border-subtle) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px);
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   background-size: 64px 64px;
-  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 100%);
+  mask-image: radial-gradient(ellipse 90% 80% at 50% 40%, black 40%, transparent 100%);
 }
 
-.noise {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
-  opacity: 0.05;
+/* Fond de la carte « Architecture » : identique en mode clair et sombre */
+.arch-card {
+  background: linear-gradient(180deg, #14333f 0%, #10232e 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.arch-glow {
+  background: radial-gradient(closest-side, rgba(20, 150, 175, 0.75), rgba(34, 180, 205, 0.32) 55%, transparent);
+}
+
+.arch-preview {
+  background:
+    radial-gradient(ellipse 70% 90% at 50% 45%, rgba(24, 120, 138, 0.95), transparent),
+    #08131b;
 }
 
 @keyframes marquee {
@@ -137,7 +166,7 @@ body {
 
 @keyframes float {
   0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-14px); }
+  50% { transform: translateY(-10px); }
 }
 
 @keyframes pulse-slow {

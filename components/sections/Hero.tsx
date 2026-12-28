@@ -1,148 +1,93 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { ArrowDown, ArrowUpRight, FileDown, Mail } from "lucide-react";
+import { motion } from "framer-motion";
+import { ChevronDown, FileDown } from "lucide-react";
 import MagneticButton from "@/components/ui/MagneticButton";
+import TechIcon from "@/components/ui/TechIcon";
 import ArchitectureDiagram from "./ArchitectureDiagram";
 import { socials } from "@/data/nav";
 
-const stack = ["Java", "Spring Boot", "Angular", "Laravel", "Next.js", "React"];
+/** Logos autour de la carte : position, couleurs et décalage du flottement. */
+const orbit = [
+  { name: "React", pos: "right-[8%] top-0", color: "bg-[#e0f2fe] text-[#0369a1]", delay: "0s" },
+  { name: "Base de données", pos: "right-0 top-[42%]", color: "bg-[#ede9fe] text-[#5b4cd6]", delay: "-1.4s" },
+  { name: "Java", pos: "right-[7%] bottom-0", color: "bg-[#fce7f3] text-[#be185d]", delay: "-2.8s" },
+  { name: "Angular", pos: "left-[5%] bottom-[4%]", color: "bg-[#d1fae5] text-[#047857]", delay: "-4.1s" },
+  { name: "Laravel", pos: "left-0 top-[28%]", color: "bg-[#5b4cd6] text-white", delay: "-5s" },
+];
 
 export default function Hero() {
-  const ref = useRef<HTMLDivElement>(null);
-  const mx = useMotionValue(0.5);
-  const my = useMotionValue(0.5);
-  const springX = useSpring(mx, { stiffness: 60, damping: 20 });
-  const springY = useSpring(my, { stiffness: 60, damping: 20 });
-
-  const blob1X = useTransform(springX, [0, 1], ["-8%", "8%"]);
-  const blob1Y = useTransform(springY, [0, 1], ["-6%", "6%"]);
-  const blob2X = useTransform(springX, [0, 1], ["6%", "-6%"]);
-  const blob2Y = useTransform(springY, [0, 1], ["8%", "-8%"]);
-
-  const handleMove = (e: React.MouseEvent) => {
-    const rect = ref.current?.getBoundingClientRect();
-    if (!rect) return;
-    mx.set((e.clientX - rect.left) / rect.width);
-    my.set((e.clientY - rect.top) / rect.height);
-  };
-
-  const title = "Étudiante en informatique, je développe des applications web full-stack.".split(" ");
-
   return (
-    <section
-      ref={ref}
-      onMouseMove={handleMove}
-      id="hero"
-      className="relative flex min-h-[100svh] items-center overflow-hidden px-6 pt-32 pb-20"
-    >
-      <div className="aurora-bg">
-        <motion.div
-          style={{ x: blob1X, y: blob1Y }}
-          className="aurora-blob left-[8%] top-[10%] h-[380px] w-[380px] bg-violet"
-        />
-        <motion.div
-          style={{ x: blob2X, y: blob2Y }}
-          className="aurora-blob right-[5%] top-[25%] h-[420px] w-[420px] bg-cyan"
-        />
-        <div className="absolute inset-0 grid-overlay" />
-        <div className="noise absolute inset-0" />
-      </div>
+    <section id="hero" className="relative flex min-h-[100svh] items-center overflow-hidden px-6 pb-28 pt-16">
+      <div className="grid-overlay pointer-events-none absolute inset-0" />
 
-      <div className="relative mx-auto grid w-full max-w-6xl gap-16 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
-        <div>
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="glass mb-7 inline-flex items-center gap-2 rounded-full px-4 py-1.5 font-mono text-xs text-ink-muted"
-          >
-            <span className="h-1.5 w-1.5 animate-pulse-slow rounded-full bg-amber" />
-            Recherche un stage de PFE — 2026/2027
-          </motion.div>
+      <div className="relative mx-auto grid w-full max-w-6xl gap-16 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+        <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+          <p className="mb-6 inline-flex items-center gap-2.5 rounded-full bg-violet/10 px-4 py-2 font-mono text-xs text-ink-muted">
+            <span className="h-2 w-2 rounded-full bg-amber" />
+            Recherche un stage de PFE, 2026/2027
+          </p>
 
-          <h1 className="font-display text-4xl font-medium leading-[1.08] text-ink sm:text-5xl md:text-6xl lg:text-[4rem]">
-            {title.map((word, i) => (
-              <motion.span
-                key={i}
-                initial={{ opacity: 0, y: 24, filter: "blur(6px)" }}
-                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                transition={{ duration: 0.6, delay: 0.15 + i * 0.06 }}
-                className={`inline-block ${["full-stack."].includes(word) ? "text-gradient" : ""}`}
-              >
-                {word}&nbsp;
-              </motion.span>
-            ))}
+          <h1 className="font-display text-5xl font-extrabold leading-[1.06] tracking-tight text-ink sm:text-6xl lg:text-7xl">
+            Bonjour, je suis <span className="text-gradient block w-fit pb-2">Wiem Arfaoui</span>
           </h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.7 }}
-            className="mt-6 max-w-xl text-base text-ink-muted md:text-lg"
-          >
-            Je m&apos;appelle <span className="text-ink">Wiem Arfaoui</span>, en 3e année de licence à l&apos;ISET
-            Zaghouan. J&apos;ai participé au développement d&apos;une application de gestion pendant mon stage chez
-            SIGA (Spring Boot, Angular) et je développe deux projets personnels : Minassa et SmartDent.
-          </motion.p>
+          <p className="mt-4 text-xl font-semibold text-ink sm:text-2xl">
+            Étudiante en informatique, développeuse full-stack
+          </p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.85 }}
-            className="mt-8 flex flex-wrap items-center gap-3"
-          >
-            <MagneticButton href="#projects" className="bg-ink text-bg hover:opacity-90">
-              Voir les projets <ArrowUpRight size={15} />
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-ink-muted md:text-lg">
+            En 3e année de licence à l&apos;ISET Zaghouan, j&apos;ai participé au développement d&apos;une application de
+            gestion pendant mon stage chez SIGA (Spring Boot, Angular) et je développe deux projets personnels : Minassa
+            et SmartDent.
+          </p>
+
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <MagneticButton href="#contact" className="rounded-lg bg-violet font-bold text-white hover:opacity-90">
+              Me contacter
+            </MagneticButton>
+            <MagneticButton href="#projects" className="glass rounded-lg font-bold text-ink hover:border-violet-soft">
+              Voir les projets
             </MagneticButton>
             {socials.cv && (
-              <MagneticButton href={socials.cv} download="CV_Wiem_Arfaoui.pdf" className="glass text-ink hover:bg-white/5">
-                <FileDown size={15} /> Télécharger le CV
+              <MagneticButton
+                href={socials.cv}
+                download="CV_Wiem_Arfaoui.pdf"
+                className="glass font-bold text-ink hover:border-violet-soft"
+              >
+                <FileDown size={16} className="text-violet-soft" /> Télécharger le CV
               </MagneticButton>
             )}
-            <MagneticButton href="#contact" className="text-ink hover:text-violet-soft">
-              <Mail size={15} /> Me contacter
-            </MagneticButton>
-          </motion.div>
+          </div>
 
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 1 }}
-            className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-3"
-          >
-            {stack.map((tech) => (
-              <span key={tech} className="font-mono text-xs tracking-wide text-ink-muted">
-                {tech}
-              </span>
-            ))}
-          </motion.div>
-        </div>
+          <a href="#about" className="mt-12 hidden w-fit flex-col items-center gap-2 font-medium text-violet-soft lg:flex">
+            Défiler
+            <ChevronDown size={20} />
+          </a>
+        </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, y: 30, scale: 0.96 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.7, delay: 0.4 }}
-          className="hidden justify-self-end lg:block"
-          style={{ animationName: "float" }}
+          initial={{ opacity: 0, scale: 0.96 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.7, delay: 0.2 }}
+          className="relative mx-auto flex h-[470px] w-full max-w-[500px] items-center justify-center sm:h-[540px]"
         >
-          <div className="animate-float">
+          <div className="arch-glow pointer-events-none absolute inset-0 -m-4" />
+          <div className="relative w-[250px] sm:w-[290px]">
             <ArchitectureDiagram />
           </div>
+          {orbit.map((o) => (
+            <span
+              key={o.name}
+              title={o.name}
+              style={{ animationDelay: o.delay }}
+              className={`absolute flex h-12 w-12 animate-float items-center justify-center rounded-full shadow-lg sm:h-16 sm:w-16 ${o.pos} ${o.color}`}
+            >
+              <TechIcon name={o.name} size={26} />
+            </span>
+          ))}
         </motion.div>
       </div>
-
-      <motion.a
-        href="#about"
-        animate={{ y: [0, 8, 0] }}
-        transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute bottom-8 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 text-ink-muted"
-        aria-label="Aller à la section À propos"
-      >
-        <span className="font-mono text-[10px] uppercase tracking-widest">Défiler</span>
-        <ArrowDown size={14} />
-      </motion.a>
     </section>
   );
 }

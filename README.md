@@ -41,7 +41,7 @@ components/
   sections/           Hero, About, Skills, Projects, Experience, GitHub, Contact
   projects/           ProjectCard
   ui/                 Loader, CustomCursor, CommandPalette, ScrollProgress,
-                       BackToTop, ThemeToggle, MagneticButton, SectionHeading, BrandIcons
+                       BackToTop, MagneticButton, SectionHeading, BrandIcons
 data/                 Content: projects, skills, experience, certifications, nav
 hooks/                useMousePosition, useScrollProgress
 lib/                  cn() className helper
@@ -50,8 +50,9 @@ types/                Shared TypeScript interfaces
 
 ## Features
 
-- Dark/light mode with persisted preference
+- Light mode by default, dark mode toggle, persisted preference
 - Command palette (`Ctrl/Cmd + K`) for quick navigation
+- Floating bottom navigation bar with active-section highlight
 - Custom cursor with glow + magnetic buttons (desktop only, respects `prefers-reduced-motion`)
 - Scroll progress bar, back-to-top button
 - Animated hero with a live architecture-diagram widget cycling through real project stacks

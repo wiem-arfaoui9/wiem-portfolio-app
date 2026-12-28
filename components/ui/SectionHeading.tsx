@@ -12,13 +12,13 @@ interface SectionHeadingProps {
 
 export default function SectionHeading({ eyebrow, title, description, align = "left" }: SectionHeadingProps) {
   return (
-    <div className={cn("max-w-2xl", align === "center" && "mx-auto text-center")}>
+    <div className={cn("max-w-3xl", align === "center" && "mx-auto text-center")}>
       <motion.p
         initial={{ opacity: 0, y: 10 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
-        className="font-mono text-xs uppercase tracking-[0.3em] text-violet-soft"
+        className="text-xs font-bold uppercase tracking-[0.1em] text-cyan"
       >
         {eyebrow}
       </motion.p>
@@ -27,7 +27,7 @@ export default function SectionHeading({ eyebrow, title, description, align = "l
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.6, delay: 0.05 }}
-        className="mt-3 font-display text-3xl font-medium text-ink sm:text-4xl md:text-5xl"
+        className="mt-3 font-display text-4xl font-bold leading-[1.05] tracking-tight text-ink md:text-6xl"
       >
         {title}
       </motion.h2>

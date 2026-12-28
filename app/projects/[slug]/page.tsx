@@ -1,10 +1,12 @@
 import { notFound } from "next/navigation";
+import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { GithubIcon } from "@/components/ui/BrandIcons";
+import { getCaptures } from "@/lib/captures";
 import { projects, getProjectBySlug } from "@/data/projects";
 import type { ReactNode } from "react";
 import ProjectCard from "@/components/projects/ProjectCard";
@@ -54,12 +56,13 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const project = getProjectBySlug(slug);
   if (!project) notFound();
 
+  const captures = getCaptures(project);
   const others = projects.filter((p) => p.slug !== project.slug);
 
   return (
     <>
       <Navbar />
-      <main className="px-6 pb-24 pt-32">
+      <main className="px-6 pb-24 pt-20">
         <article className="mx-auto max-w-3xl">
           <Link href="/#projects" className="inline-flex items-center gap-2 font-mono text-xs text-ink-muted transition-colors hover:text-ink">
             <ArrowLeft size={14} /> Retour aux projets
@@ -69,9 +72,30 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           <p className="mt-8 font-mono text-xs uppercase tracking-widest text-violet-soft">
             {project.kind} · {project.status.label}
           </p>
-          <h1 className="mt-3 font-display text-4xl font-medium text-ink sm:text-5xl">{project.name}</h1>
+          <h1 className="mt-3 font-display text-4xl font-bold tracking-tight text-ink sm:text-5xl">{project.name}</h1>
           <p className="mt-4 text-lg leading-relaxed text-ink-muted">{project.tagline}</p>
           {project.context && <p className="mt-2 text-sm text-ink-muted">{project.context}</p>}
+
+          {captures.length > 0 && (
+            <div className="mt-10 flex flex-col gap-8">
+              {captures.map((c, i) => (
+                <figure key={c.file}>
+                  <Image
+                    src={c.src}
+                    alt={c.title}
+                    width={1440}
+                    height={900}
+                    priority={i === 0}
+                    sizes="(min-width: 768px) 768px, 100vw"
+                    className="h-auto w-full rounded-lg border border-border-subtle"
+                  />
+                  <figcaption className="mt-3 text-sm leading-relaxed text-ink-muted">
+                    <span className="font-bold text-ink">{c.title}.</span> {c.description}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          )}
 
           {/* 2. Objectif */}
           <Block n="01" title="Objectif">
@@ -137,7 +161,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                 target="_blank"
                 rel="noreferrer"
                 data-cursor="pointer"
-                className="glass inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm text-ink transition-colors hover:bg-white/5"
+                className="glass inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm text-ink transition-colors hover:border-violet-soft"
               >
                 <GithubIcon size={15} /> Voir le dépôt GitHub
               </a>
@@ -148,8 +172,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         <div className="mx-auto mt-24 max-w-6xl">
           <p className="mb-8 font-mono text-xs uppercase tracking-[0.3em] text-ink-muted">Autres projets</p>
           <div className="grid gap-6 md:grid-cols-2">
-            {others.map((p, i) => (
-              <ProjectCard key={p.slug} project={p} index={i} />
+            {others.map((p) => (
+              <ProjectCard key={p.slug} project={p} />
             ))}
           </div>
         </div>

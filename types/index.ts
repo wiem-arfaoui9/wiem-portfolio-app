@@ -1,4 +1,4 @@
-export type SkillCategory = "Backend" | "Frontend" | "API" | "Bases de données" | "Outils";
+export type SkillCategory = "Backend" | "Frontend" | "API" | "Bases de données" | "DevOps et outils";
 
 export interface Skill {
   name: string;
@@ -12,12 +12,19 @@ export interface ArchitectureStep {
   detail: string;
 }
 
-export type ProjectKind = "Projet personnel" | "Stage";
+export type ProjectKind = "Projet personnel" | "Projet académique" | "Stage";
 
 export interface ProjectStatus {
   /** Libellé court affiché en badge, ex. "Prototype fonctionnel". */
   label: string;
   detail: string;
+}
+
+export interface Capture {
+  /** Nom du fichier dans /public/projets. */
+  file: string;
+  title: string;
+  description: string;
 }
 
 export interface Project {
@@ -41,6 +48,8 @@ export interface Project {
   contribution: string[];
   skills?: string[];
   status: ProjectStatus;
+  /** Captures à déposer dans /public/projets. La première sert d'aperçu ; sans image, la carte montre l'architecture. */
+  captures?: Capture[];
   /** Renseigné uniquement si le dépôt existe et répond. */
   github?: string;
   accent: "violet" | "cyan" | "amber";
@@ -52,7 +61,6 @@ export interface TimelineItem {
   place: string;
   description: string;
   tags: string[];
-  kind: "work" | "project" | "education";
 }
 
 export interface Certification {

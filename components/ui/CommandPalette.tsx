@@ -41,7 +41,9 @@ export default function CommandPalette() {
   const go = (href: string) => {
     setOpen(false);
     if (href.startsWith("#")) {
-      document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
+      const target = document.querySelector(href);
+      if (target) target.scrollIntoView({ behavior: "smooth" });
+      else router.push(`/${href}`);
     } else {
       router.push(href);
     }
@@ -147,7 +149,7 @@ export default function CommandPalette() {
                 <button
                   key={item.id}
                   onClick={item.action}
-                  className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm text-ink transition-colors hover:bg-white/5"
+                  className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm text-ink transition-colors hover:bg-violet/10"
                 >
                   <span className="text-violet-soft">{item.icon}</span>
                   {item.label}

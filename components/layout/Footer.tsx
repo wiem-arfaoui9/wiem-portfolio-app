@@ -5,7 +5,7 @@ import { gmailComposeUrl, navLinks, socials } from "@/data/nav";
 
 export default function Footer() {
   return (
-    <footer className="relative border-t border-border-subtle px-6 py-14">
+    <footer className="relative border-t border-border-subtle px-6 pt-14 pb-32">
       <div className="mx-auto flex max-w-6xl flex-col gap-10 md:flex-row md:items-start md:justify-between">
         <div>
           <Link href="/" className="font-display text-xl font-medium text-ink">
@@ -53,7 +53,7 @@ export default function Footer() {
             <p className="font-mono text-xs uppercase tracking-widest text-ink-muted">Navigation</p>
             <div className="mt-4 flex flex-col gap-2.5">
               {navLinks.map((l) => (
-                <a key={l.href} href={l.href} className="text-sm text-ink-muted transition-colors hover:text-ink">
+                <a key={l.href} href={`/${l.href}`} className="text-sm text-ink-muted transition-colors hover:text-ink">
                   {l.label}
                 </a>
               ))}

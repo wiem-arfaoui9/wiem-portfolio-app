@@ -1,60 +1,56 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import SectionHeading from "@/components/ui/SectionHeading";
+import { Database, Monitor, Plug, Server, Wrench } from "lucide-react";
+import TechIcon from "@/components/ui/TechIcon";
 import { skills, skillCategories } from "@/data/skills";
+import type { SkillCategory } from "@/types";
+
+const icons = { Backend: Server, Frontend: Monitor, API: Plug, "Bases de données": Database, "DevOps et outils": Wrench };
 
 export default function Skills() {
-  const [active, setActive] = useState<(typeof skillCategories)[number]>("Backend");
-  const filtered = skills.filter((s) => s.category === active);
+  const [active, setActive] = useState<SkillCategory>("Backend");
 
   return (
-    <section id="skills" className="relative px-6 py-28">
+    <section id="skills" className="relative px-6 py-20">
       <div className="mx-auto max-w-6xl">
-        <SectionHeading
-          eyebrow="02 · Compétences"
-          title="Ce que j'utilise, et où."
-          description="Pour chaque compétence, j'indique où je l'ai utilisée : stage ou projet personnel."
-        />
+        <h2 className="text-center font-display text-4xl font-bold tracking-tight text-ink md:text-6xl">Compétences</h2>
+        <div className="mx-auto mt-5 h-1.5 w-22 rounded-full bg-gradient-to-r from-violet to-cyan" />
 
-        <div className="mt-12 flex flex-wrap gap-2">
-          {skillCategories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setActive(cat)}
-              data-cursor="pointer"
-              className={`rounded-full px-4 py-2 font-mono text-xs uppercase tracking-wider transition-all ${
-                active === cat ? "bg-ink text-bg" : "glass text-ink-muted hover:text-ink"
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
-
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <AnimatePresence mode="popLayout">
-            {filtered.map((skill, i) => (
-              <motion.div
-                key={skill.name}
-                layout
-                initial={{ opacity: 0, y: 16, scale: 0.96 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.35, delay: i * 0.04 }}
-                className="glass rounded-xl p-5"
+        <div role="group" aria-label="Catégories de compétences" className="mt-10 flex flex-wrap justify-center gap-3">
+          {skillCategories.map((cat) => {
+            const Icon = icons[cat];
+            const on = active === cat;
+            return (
+              <button
+                key={cat}
+                aria-pressed={on}
+                onClick={() => setActive(cat)}
+                data-cursor="pointer"
+                className={`flex cursor-pointer items-center gap-2.5 rounded-full border px-5 py-3 font-bold transition-colors sm:px-6 ${
+                  on ? "border-violet bg-violet text-white" : "border-border-subtle bg-bg-elevated text-ink-muted hover:text-ink"
+                }`}
               >
-                <span className="font-display text-lg text-ink">{skill.name}</span>
-                {skill.usedIn && (
-                  <p className="mt-2 font-mono text-xs text-ink-muted">
-                    <span className="text-cyan">↳</span> {skill.usedIn}
-                  </p>
-                )}
-              </motion.div>
-            ))}
-          </AnimatePresence>
+                <Icon size={18} aria-hidden />
+                {cat}
+              </button>
+            );
+          })}
         </div>
+
+        <ul className="mt-10 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-3">
+          {skills
+            .filter((s) => s.category === active)
+            .map((skill) => (
+              <li key={skill.name} className="glass flex flex-col items-center rounded-lg px-3 py-8 text-center">
+                <span className="flex h-17 w-17 items-center justify-center rounded-lg border border-violet/25 bg-violet/10 text-violet-soft">
+                  <TechIcon name={skill.name} size={34} />
+                </span>
+                <h3 className="mt-5 font-display text-lg font-bold text-ink sm:text-xl">{skill.name}</h3>
+                {skill.usedIn && <p className="mt-1 text-sm text-ink-muted">{skill.usedIn}</p>}
+              </li>
+            ))}
+        </ul>
       </div>
     </section>
   );

@@ -52,7 +52,7 @@ export default function Loader() {
               Wiem Arfaoui
             </motion.p>
             <motion.h1
-              className="font-display text-4xl md:text-5xl font-medium text-ink"
+              className="font-grotesk text-4xl md:text-5xl font-medium text-ink"
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.1 }}
